@@ -1,0 +1,16 @@
+CREATE TABLE CUSTOMERS(
+    CLIENTID INT PRIMARY KEY,
+    CLIENTNAME VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE ORDERS (
+    OID INT PRIMARY KEY,
+    ODATE DATE DEFAULT (CURRENT_DATE), 
+    TOTAL DECIMAL(18,2),
+    CLIENTID INT NOT NULL,
+    FOREIGN KEY (CLIENTID) REFERENCES CUSTOMERS(CLIENTID)
+);
+/*
+PHÂN TÍCH:các cột và kiểu dữ liệu : int , date,decimal(p,s)
+		. các rằng buộc cho bảng : primary key, default
+*/
